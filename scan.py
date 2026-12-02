@@ -67,8 +67,7 @@ def numero_da_chave(chave):
 
 def ler_numero_nf(img):
     # 1ª tentativa: código de barras (só aceita se for uma chave de acesso válida)
-    # o código de barras da NF-e é sempre CODE128. procurar só esse tipo é mais rápido
-    # e evita os avisos "WARNING: zbar decoder databar.c" no terminal
+    # o código de barras da NF-e é sempre CODE128. procurar só esse tipo é mais rápido.
     tentativas = [img]
     if escala(img) < 0.9: # imagem muito grande (escaneada acima de 300 DPI) atrapalha o pyzbar: tenta também reduzida
         tentativas.append(img.resize((LARGURA_300DPI, int(img.height * escala(img))), Image.LANCZOS))
@@ -88,7 +87,6 @@ def ler_numero_nf(img):
             return numero_da_chave(chave)
 
     # 3ª tentativa: "Nº: 13606" do cabeçalho, ou o número logo abaixo de "FATURA ... NÚMERO"
-    # (o regex antigo às vezes pegava o ano de uma data, gerando "NF 2026")
     achado = re.search(r"N[º°o]\s*:\s*(\d{3,9})\b", texto) or re.search(
         r"FATURA[\s\S]{0,200}?N[UÚ]MERO[^\n]*\n\s*(\d{3,9})\b", texto
     )
