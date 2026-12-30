@@ -270,7 +270,13 @@ def main():
         auditar()
         return
     padrao = PADRAO_REFAZER if "refazer" in sys.argv[1:] else PADRAO_SCANNER
-    for pdf in sorted(PASTA.glob(padrao)):
+    pdfs = sorted(PASTA.glob(padrao))
+    if not pdfs: # avisa na tela e no log, pra não parecer que o script deu erro
+        aviso = f"nenhum arquivo {padrao} encontrado em {PASTA}"
+        print(aviso)
+        logging.info(aviso)
+        return
+    for pdf in pdfs:
         try:
             destino = processar(pdf)
             logging.info(f"{pdf.name} -> {destino.name}")

@@ -94,7 +94,7 @@ Se algo falhar, rode `python scan.py` pelo PowerShell e olhe também o `scan_log
 
 | O que acontece | Causa provável | Solução |
 | --- | --- | --- |
-| A janela abre e fecha sem renomear | Caminho errado, erro no Python ou nenhum `doc*.pdf` na pasta (nesse caso nada vai para o log) | Rode pelo PowerShell e confira a pasta e o nome dos PDFs (passos 5 e 6) |
+| A janela abre e fecha sem renomear | Caminho errado, erro no Python ou nenhum `doc*.pdf` na pasta (o `scan_log.txt` mostra `nenhum arquivo doc*.pdf encontrado`) | Rode pelo PowerShell e confira a pasta e o nome dos PDFs (passos 5 e 6) |
 | `No module named ...` | Falta uma biblioteca | Passo 2 |
 | `Could not find module` com `libiconv.dll` ou `libzbar-64.dll` | Falta o Redistributable 2013 x64 | Passo 3 |
 | `tesseract is not installed` | Tesseract ausente ou em outra pasta | Passo 4 |
