@@ -11,7 +11,7 @@ import pytesseract # usado pra ler o texto da imagem
 from PIL import Image, ImageChops, ImageFilter, ImageOps # usado pra manipular a imagem
 from pyzbar.pyzbar import ZBarSymbol, decode # usado pra decodificar o código de barras
 
-PASTA = Path(r"c:\Users\Murilo\OneDrive\Documents\Digitalizados") # pasta onde o scanner salva os pdfs
+PASTA = Path(__file__).resolve().parent # pasta onde este script está (o scanner precisa salvar os pdfs aqui)
 PADRAO_SCANNER = "doc*.pdf" # nome dos arquivos gerados pelo scanner (doc001.pdf, doc002.pdf...)
 PADRAO_REFAZER = "NF * undefined*.pdf" # arquivos que ficaram com "undefined" e podem ser reprocessados
 PADRAO_AUDITAR = "NF *.pdf" # todos os arquivos já renomeados, pra conferir se o nome está certo
